@@ -137,7 +137,13 @@ export default async function AdminDashboard() {
 
             {recentOrders && recentOrders.length > 0 ? (
               <div className="space-y-3">
-                {recentOrders.map((order: any) => {
+                {recentOrders.map((order: {
+                  id: string;
+                  status: string;
+                  student_count: number;
+                  created_at: string;
+                  organizations?: unknown;
+                }) => {
                   const org = Array.isArray(order.organizations)
                     ? order.organizations[0]
                     : order.organizations;

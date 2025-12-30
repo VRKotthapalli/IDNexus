@@ -7,11 +7,15 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Shield, Building2, AlertCircle, Loader2 } from 'lucide-react';
 
+// Force dynamic rendering to prevent static generation issues
+export const dynamic = 'force-dynamic';
+
 type LoginTab = 'admin' | 'organization';
 
 export default function LoginPage() {
   const router = useRouter();
-  const supabase = createSupabaseBrowserClient();
+  // Initialize Supabase client lazily to avoid build-time errors
+  const getSupabase = () => createSupabaseBrowserClient();
 
   const [activeTab, setActiveTab] = useState<LoginTab>('admin');
   const [email, setEmail] = useState('');
@@ -31,6 +35,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
+      const supabase = getSupabase();
       // Sign in with email and password
       const { data: authData, error: authError } =
         await supabase.auth.signInWithPassword({
@@ -51,7 +56,7 @@ export default function LoginPage() {
       }
 
       // Fetch user profile to check role
-      const { data: profile, error: profileError } = await supabase
+      const { data: profile, error: profileError } = await getSupabase()
         .from('profiles')
         .select('role')
         .eq('id', authData.user.id)

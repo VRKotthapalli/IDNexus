@@ -142,7 +142,14 @@ export default async function OrdersPage() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100">
-                {ordersList.map((order: any) => {
+                {ordersList.map((order: {
+                  id: string;
+                  status: string;
+                  student_count: number;
+                  created_at: string;
+                  updated_at: string;
+                  organizations?: unknown;
+                }) => {
                   const org = Array.isArray(order.organizations)
                     ? order.organizations[0]
                     : order.organizations;

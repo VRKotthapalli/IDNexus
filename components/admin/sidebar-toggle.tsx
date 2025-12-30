@@ -19,8 +19,8 @@ export const useSidebar = () => {
 };
 
 export function SidebarProvider({ children }: { children: React.ReactNode }) {
-  // Default to true on desktop (md+), false on mobile
-  const [isOpen, setIsOpen] = useState(true);
+  // Default to closed - user can open it by clicking hamburger
+  const [isOpen, setIsOpen] = useState(false);
 
   const toggle = () => setIsOpen(!isOpen);
 
